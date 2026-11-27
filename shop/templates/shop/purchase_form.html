@@ -7,6 +7,9 @@
 <body>
     <div>
         <h3>Покупка</h3>
+        {% if form.errors %}
+            <p style="color: red;">{{ form.errors }}</p>
+        {% endif %}
         <form method="post">{% csrf_token %}
             <input type="hidden" value="{{ view.kwargs.product_id }}" name="product" />
             <table>
@@ -19,6 +22,10 @@
                     <td>
                         <input type="text" name="address" />
                     </td>
+                </tr>
+                <tr>
+                    <td><p>Промокод (необязательно):</p></td>
+                    <td><input type="text" name="promo_code" /> </td>
                 </tr>
                 <tr><td><input type="submit" value="Отправить" /> </td><td></td></tr>
             </table>
